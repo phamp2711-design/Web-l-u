@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Con số may mắn của bạn</title>
+  <style>
+    :root{
+      --bg:#0d0f1a;
+      --card:#131729;
+      --accent:#ffda6a;
+      --accent2:#ff9d3c;
+      --muted:#9fa7c4;
+      --glow:0 0 22px rgba(255,196,87,0.55);
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;font-family:'Poppins',sans-serif;background:var(--bg);color:#eef2ff;}
+    body{display:flex;align-items:center;justify-content:center;padding:20px;}
+
+    .card{
+      width:min(700px,95vw);
+      background:linear-gradient(145deg,#161b33,#0f1224);
+      border-radius:22px;
+      padding:40px 34px;
+      position:relative;
+      box-shadow:0 15px 40px rgba(0,0,0,0.55);
+      border:1px solid rgba(255,255,255,0.05);
+      overflow:hidden;
+    }
+
+    h1{
+      font-size:32px;
+      margin:0 0 6px;
+      font-weight:700;
+      text-transform:uppercase;
+      letter-spacing:1px;
+      background:linear-gradient(90deg,var(--accent),var(--accent2));
+      -webkit-background-clip:text;
+      color:transparent;
+    }
+
+    .display{
+      height:200px;
+      display:flex;align-items:center;justify-content:center;
+      font-size:110px;font-weight:800;
+      color:var(--accent);
+      background:linear-gradient(180deg,#0c1124,#0a132a);
+      border-radius:20px;
+      box-shadow: inset 0 0 25px rgba(0,0,0,0.6), var(--glow);
+      margin-top:24px;
+      letter-spacing:4px;
+      cursor:pointer;
+      transition:transform .15s;
+    }
+    .display:hover{transform:scale(1.05);}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Con số may mắn của bạn là</h1>
+    <div id="display" class="display">—</div>
+  </div>
+
+  <script>
+    // Hàm băm đơn giản để tạo số từ chuỗi
+    function hashStringToNumber(str, max){
+      let hash=0;
+      for(let i=0;i<str.length;i++){
+        hash = ((hash<<5)-hash)+str.charCodeAt(i);
+        hash |= 0; // convert to 32bit int
+      }
+      return (Math.abs(hash) % max) + 1;
+    }
+
+    const display = document.getElementById('display');
+
+    function generateLuckyNumber(){
+      // Lấy một giá trị duy nhất của người dùng, ví dụ: userAgent + localStorage ID
+      let uid = localStorage.getItem('userID');
+      if(!uid){
+        uid = navigator.userAgent + '_' + Date.now() + '_' + Math.random();
+        localStorage.setItem('userID', uid);
+      }
+
+      const luckyNumber = hashStringToNumber(uid, 200);
+      display.textContent = (luckyNumber<10 ? '0':'') + luckyNumber;
+    }
+
+    // Sinh số khi load trang
+    generateLuckyNumber();
+
+    // Có thể bấm vào ô số để tái tạo số mới nếu muốn
+    display.addEventListener('click', generateLuckyNumber);
+  </script>
+</body>
+</html>
